@@ -1,0 +1,21 @@
+{
+  "bs__deposits__hh": 57066.02850060256,
+  "bs__deposits__cg": 57320.67377341805,
+  "bs__deposits__kg": 10272.140707895702,
+  "bs__deposits__bk": -124658.84298191578,
+  "bs__loans__cg": -53203.86159999997,
+  "bs__loans__kg": -1564.7709600000003,
+  "bs__loans__bk": 54768.63256000006,
+  "bs__cons_goods__cg": 2487.8346772220493,
+  "bs__cap_goods__cg": 53202.46987344341,
+  "bs__cap_goods__kg": 497.56684081001333,
+  "bs__bonds__bk": 49246.70336175763,
+  "bs__bonds__gov": -81411.96861433203,
+  "bs__bonds__cb": 32165.265252574394,
+  "bs__reserves__bk": 32165.265252574394,
+  "bs__reserves__cb": -32165.265252574394,
+  "bs__advances__bk": 0.0,
+  "bs__advances__cb": 0.0,
+  "bs__gov_account__gov": 0.0,
+  "bs__gov_account__cb": -0.0
+}

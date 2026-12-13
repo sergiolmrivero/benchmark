@@ -1,0 +1,12 @@
+{
+  "Description": "Configuration file for ABMEcoSim.jl simulation",
+  "License": "GPL-3.0",
+  "paths": {
+    "app": "/home/rivero/Dropbox/Workspace_Current/Projects/Apps/EcoSim/ABMEcoSim_dev/Julia/models/benchmark/",
+    "runs": "/home/rivero/Dropbox/Workspace_Current/Projects/Apps/EcoSim/ABMEcoSim_dev/Julia/models/benchmark/runs/",
+    "results": "/home/rivero/Dropbox/Workspace_Current/Projects/Apps/EcoSim/ABMEcoSim_dev/Julia/models/benchmark/results/",
+    "analisys": "/home/rivero/Dropbox/Workspace_Current/Projects/Apps/EcoSim/ABMEcoSim_dev/Julia/models/benchmark/analisys/",
+    "models": "/home/rivero/Dropbox/Workspace_Current/Projects/Apps/EcoSim/ABMEcoSim_dev/Julia/models/benchmark/models/",
+    "scenarios": "/home/rivero/Dropbox/Workspace_Current/Projects/Apps/EcoSim/ABMEcoSim_dev/Julia/models/benchmark/scenarios/"
+  }
+}
