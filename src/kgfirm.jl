@@ -39,7 +39,16 @@ function kg_initialize!(k::KGState, p)
     return nothing
 end
 
-"`KGFirm.step`"
+@doc raw"""
+`KGFirm.step`: expectations (3.1), desired output (3.2), labor demand (3.3),
+mark-up and price (3.7-3.9), credit (3.22); costs (3.10), revenue (3.13),
+profits (3.17), taxes (3.18), dividends (3.19) and OCF (3.21).
+
+```math
+C_{k,t} = W_{k,t} N_{k,t} + \sum_j i_{l,j} L_{k,j}, \qquad
+\pi_{k,t} = R_{k,t} - C_{k,t}
+```
+"""
 function kg_step!(k::KGState, eco, rng)
     p = eco.p
     if k.periods > 0          # register_sales: sales of the last period (3.6)

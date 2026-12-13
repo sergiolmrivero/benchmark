@@ -22,7 +22,16 @@ function bank_initialize!(b::BankState, index::Int)
     return nothing
 end
 
-"`Bank.step`"
+@doc raw"""
+`Bank.step`: profits (interest received in the last period on loans and
+bonds, ``INT^{rec}``, minus the interest paid on deposits and cash advances), taxes, dividends and interest
+rates (4.2-4.3, 4.6); negative reserves are covered by a cash advance.
+
+```math
+\pi_{b,t} = INT^{rec}_{b,t-1} - i_{d,b,t} \sum_x \max(D_{x,t}, 0) - i_A CA_{b,t-1},
+\qquad CA_{b,t} = \max(0, -R_{b,t})
+```
+"""
 function bank_step!(b::BankState, eco, rng)
     p = eco.p
     repay_cash_advances!(b, eco)
@@ -90,7 +99,14 @@ function bank_step!(b::BankState, eco, rng)
     return nothing
 end
 
-"Cash advances of the last period are repaid with interest"
+@doc raw"""
+Cash advances of the last period are repaid with interest ``i_A`` (a profit
+of the central bank).
+
+```math
+\text{interest}_{b,t} = i_A\, CA_{b,t-1}
+```
+"""
 function repay_cash_advances!(b::BankState, eco)
     b.CA_bt > 0 || return nothing
     interest = eco.p.i_a * b.CA_bt
@@ -137,7 +153,14 @@ labor_market_wage(eco) = (w = eco.labor.avg_wage; w == 0 || isnan(w) ? 1.0 : w)
 
 total_bonds(g::GovState) = sum((a for (_, a) in g.bonds); init=0.0)
 
-"`Government.step`"
+@doc raw"""
+`Government.step`: wages (6.6), dole (6.7), income (6.3), expenditure (6.9),
+budget balance (6.10), public employment (6.4-6.5) and bonds (6.11).
+
+```math
+GB_t = y_{g,t} - G_t
+```
+"""
 function gov_step!(g::GovState, eco, rng)
     p = eco.p
     # balance accumulated since the last step (taxes, CB profits)
@@ -175,7 +198,13 @@ function gov_step!(g::GovState, eco, rng)
     return nothing
 end
 
-"The bonds of the last period are repaid with interest i_b"
+@doc raw"""
+The bonds of the last period are repaid with interest ``i_B``.
+
+```math
+\text{payment}_t = (1 + i_B)\, B_{t-1}
+```
+"""
 function repay_bonds!(g::GovState, eco)
     for (holder, amount) in g.bonds
         interest = eco.p.i_b * amount
@@ -197,7 +226,14 @@ function repay_bonds!(g::GovState, eco)
     return nothing
 end
 
-"`pay_dole`: omega × average wage to each household without labor contracts"
+@doc raw"""
+`pay_dole`: ``\omega`` × average wage (6.7) to each of the ``U_t`` households
+without labor contracts.
+
+```math
+UD_t = \omega\, \bar{W}_t\, U_t
+```
+"""
 function pay_dole!(g::GovState, eco)
     d = dole(eco.p, labor_market_wage(eco))
     n = 0
@@ -214,10 +250,18 @@ function pay_dole!(g::GovState, eco)
     return nothing
 end
 
-"""
-`issue_bonds` (6.11): new bonds cover the negative balance of the account;
-the banks buy them with their reserves above the target (pro rata), the
-central bank buys the rest.
+@doc raw"""
+`issue_bonds` (6.11): new bonds cover the negative balance of the account
+``M_{g,t}``; the banks buy them with their reserves above the target (pro
+rata), the central bank buys the rest.
+
+```math
+\begin{aligned}
+B_t &= \max(0, -M_{g,t}), \qquad \Delta B_t = B_t - B_{t-1} \\
+B_{b,t} &= B^D_{b,t} \min\left(1, \frac{B_t}{\sum_b B^D_{b,t}}\right), \qquad
+B_{CB,t} = B_t - \sum_b B_{b,t}
+\end{aligned}
+```
 """
 function issue_bonds!(g::GovState, eco)
     amount = max(0.0, -g.cash)

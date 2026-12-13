@@ -173,7 +173,16 @@ function cg_revenue!(c::CGState, eco)
     c.R_ct = revenue(sales, c.Id_ct, c.delta_inventory)
 end
 
-"`compute_total_profits`: profits, OCF (2.23) and the rate of return (2.24)"
+@doc raw"""
+`compute_total_profits`: profits (revenue minus the costs of labor, interest
+on loans and amortization of the capital), OCF (2.23) and the rate of return
+(2.24).
+
+```math
+\pi_{c,t} = R_{c,t} - C_{c,t}, \qquad
+C_{c,t} = W_{c,t} N_{c,t} + \sum_j i_{l,j} L_{c,j} + C^K_{c,t}
+```
+"""
 function cg_profits!(c::CGState, eco, Ck)
     p = eco.p
     c.pi_ct = c.R_ct - c.C_ct

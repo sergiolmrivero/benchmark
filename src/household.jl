@@ -92,7 +92,14 @@ function offer_labor!(h::HHState, eco)
     return nothing
 end
 
-"Gross income (5.3): wages + interest + dividends; disposable income (5.4)"
+@doc raw"""
+Gross income (5.3): wages, interest on deposits and dividends; disposable
+income (5.4), see [`disposable_income`](@ref).
+
+```math
+y_{h,t} = w_{h,t} N_{h,t} + i_{d,t-1} D_{h,t-1} + Div_{h,t-1}
+```
+"""
 function calculate_income!(h::HHState, eco)
     h.income = value(h.labor_contracted) + h.int_ht + h.div_ht
     h.yd_ht = disposable_income(eco.p, h.income, h.dole_ht)

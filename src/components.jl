@@ -171,9 +171,15 @@ Base.@kwdef mutable struct BankState <: AgentState
     obs::Vector{Float64} = Float64[]
 end
 
-"""
-A loan of a bank to a firm (`bank.LoanContract`): repaid in eta constant
-instalments of principal; interest on the outstanding amount (2.13)
+@doc raw"""
+A loan of a bank to a firm (`bank.LoanContract`): repaid in ``\eta`` constant
+instalments of principal; interest on the outstanding amount (2.13).
+
+```math
+\text{interest}_t = i_l\, L^{out}_t, \qquad
+\text{principal}_t = \min\left(\frac{L}{\eta},\; L^{out}_t\right), \qquad
+L^{out}_{t+1} = L^{out}_t - \text{principal}_t
+```
 """
 mutable struct LoanContract
     lender::BankState
